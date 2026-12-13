@@ -1,0 +1,4 @@
+primary (check) n 27 rho 0.1225 p 0.5428
+global empirical Bayes, both systems n 27 rho 0.0415 p 0.8371
+units with SINAN >= 5 n 14 rho -0.2308 p 0.4273
+units with SINAN >= 10 n 12 rho -0.2098 p 0.5128

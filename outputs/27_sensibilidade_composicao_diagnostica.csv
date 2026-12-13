@@ -1,0 +1,2 @@
+﻿status_analitico,definicao,denominador,n_sinan,n_inss_acidentario,pct_sinan_removido,pct_inss_removido,n_uf,rho_spearman,p_spearman,tau_kendall,p_kendall
+Post hoc exploratória,Excluir C44 e C73 de SINAN e INSS,População 18–64 anos,779,501,55.56189389617798,42.28110599078341,27,-0.022265328577119905,0.9122246487074572,-0.032669152316733695,0.8160389794803625

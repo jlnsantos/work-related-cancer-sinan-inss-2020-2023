@@ -1,0 +1,38 @@
+{
+  "principal": {
+    "n_sinan": 1753,
+    "n_inss_acidentario": 868,
+    "n_uf": 27,
+    "rho_spearman": 0.12247454837644839,
+    "p_spearman": 0.5428020845100139,
+    "tau_kendall": 0.08960473217976844,
+    "p_kendall": 0.5165921170882438,
+    "bootstrap_ic95_inf": -0.22566423551044476,
+    "bootstrap_ic95_sup": 0.42784858070864157
+  },
+  "oncology_denominator": {
+    "rho_spearman": -0.4862239570545001,
+    "p_spearman": 0.010125032173954678
+  },
+  "employment_restricted": {
+    "n_sinan": 261,
+    "rho_spearman": 0.1851946331679053,
+    "p_spearman": 0.3550702198965059
+  },
+  "diagnostic_composition_population_denominator": {
+    "n_sinan": 779,
+    "n_inss": 501,
+    "pct_sinan_removed": 55.56189389617798,
+    "pct_inss_removed": 42.28110599078341,
+    "rho_spearman": -0.022265328577119905,
+    "p_spearman": 0.9122246487074572
+  },
+  "sit_trab_completeness_corrected": {
+    "valid_n": 1563,
+    "total": 1753,
+    "pct": 89.16143753565316,
+    "code_00_invalid": 81,
+    "code_99_ignored": 86,
+    "missing": 23
+  }
+}

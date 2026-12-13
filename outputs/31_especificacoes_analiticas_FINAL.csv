@@ -1,0 +1,5 @@
+﻿analise,status_analitico,denominador,n_sinan,n_inss,rho_spearman,p_spearman,tau_kendall,p_kendall,uso_recomendado
+Principal — C00–C97,Principal / pré-especificada,População 18–64 anos,1753,868,0.12247454837644839,0.5428020845100139,0.08960473217976844,0.5165921170882438,Resultado principal
+Denominador por volume oncológico,Sensibilidade pré-especificada,Casos oncológicos,1753,868,-0.4862239570545001,0.010125032173954678,-0.3613094039506792,0.008913534407846008,Sensibilidade de denominador
+Restrição de situação de trabalho 01/05/08/10,Post hoc exploratória,População 18–64 anos,261,868,0.1851946331679053,0.3550702198965059,0.13891001999484423,0.3401696926522365,Sensibilidade de comparabilidade institucional
+Exclusão de C44/C73,Post hoc exploratória,População 18–64 anos,779,501,-0.022265328577119905,0.9122246487074572,-0.032669152316733695,0.8160389794803625,Sensibilidade de composição diagnóstica

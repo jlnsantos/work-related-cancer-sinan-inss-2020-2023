@@ -1,0 +1,41 @@
+# Work-related cancer surveillance and accident-related social security disability benefits across Brazilian states, 2020–2023
+
+Code and aggregated outputs supporting the manuscript of the same title, submitted to the *American Journal of Industrial Medicine*. The repository is shared through an anonymized link during blinded peer review; authorship is withheld.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `code/01_inss_state_panel_2020_2024.ipynb` | Builds the state × year × sex panel of INSS cancer-related benefit awards (ICD-10 C00–C97, age 18–64, species 31, 32, 87, 91 and 92) from the monthly award files of the INSS open data portal, with IBGE population and Oncology Panel case volume. Its output is the archive in `inputs/`. |
+| `inputs/resultados_revisao_pareceres_2020_2024.zip` | Aggregated output of notebook 01 (no individual records). The analysis reads `painel_principal.csv` from it and verifies the archive checksum. |
+| `code/02_sinan_inss_state_comparison_2020_2023.ipynb` | Main pipeline of the manuscript. Downloads SINAN work-related cancer notifications (CANC) for 2020–2023 with PySUS, applies the eligibility flow, builds the state × year × sex panel with INSS accident-related awards (species 91 and 92), and runs every analysis reported in the manuscript, followed by a final consistency audit. |
+| `code/03_small_count_sensitivity.js` | Post hoc small-count analyses (global empirical Bayes smoothing; restriction to units with at least five SINAN notifications), computed from `outputs/08_por_uf.csv`. |
+| `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
+| `CHECKSUMS.sha256` | SHA-256 of every file in this repository. |
+
+## Data sources
+
+All sources are public. Individual-level records are not redistributed here.
+
+- **SINAN**, work-related cancer notifications (CANC), 2020–2023, Ministry of Health, obtained through PySUS 2.11.2 from the DATASUS public FTP.
+- **INSS**, monthly benefit award files, 2020–2024, INSS open data portal (`dadosabertos.inss.gov.br`).
+- **IBGE**, population aged 18–64 by state, year and sex (SIDRA table 7358).
+- **Oncology Panel** (DATASUS TabNet), cancer case volume by state, year and sex, used as the alternative denominator.
+
+## Reproducing the results
+
+Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Notebook 03 needs only Node.js:
+
+```
+node code/03_small_count_sensitivity.js
+```
+
+Notes on the notebooks.
+
+- Code comments and printed messages are in Portuguese. Cells are kept in the order in which they were executed, including the environment-repair cells needed for PySUS in Colab; outputs and execution metadata were cleared.
+- The bootstrap interval of the primary Spearman correlation is a nonparametric percentile interval: 10,000 resamples of the 27 federative units with replacement, 2.5th and 97.5th percentiles, seed 20260920.
+- **SINAN retroactive revision.** The results come from the SINAN extraction of 20 September 2026 (1,753 notifications in the primary cohort; SHA-256 of the snapshot `3531c557fd2a25131521e79f33ef9e5cc1479ad57c29b1e1611b80fa57db87f0`). A new extraction on 28 September 2026 returned two fewer eligible records, both in 2023 (1,751). A rerun today may therefore differ slightly from the published counts.
+
+## License
+
+Code (`code/`): MIT License. Aggregated outputs and documentation: CC BY 4.0. See `LICENSE.md`. Source datasets remain subject to the terms of use of each provider.

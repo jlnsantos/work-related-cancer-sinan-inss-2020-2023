@@ -1,0 +1,40 @@
+{
+  "executado_utc": "2026-09-21T04:24:27.003187+00:00",
+  "periodo": [
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "faixa_etaria": [
+    18,
+    64
+  ],
+  "definicao_principal": "CID-10 C00-C97",
+  "unidade_ecologica": "UF de residência × ano × sexo",
+  "n_sinan_bruto": 4735,
+  "duplicatas_exatas": 2,
+  "n_base_demografica": 2240,
+  "n_sinan_principal": 1753,
+  "n_inss_acidentario": 868,
+  "n_celulas": 216,
+  "n_uf": 27,
+  "sha256_zip_inss": "fb1a1154aa20126db9358dd3f39a314381a9d5eea517e59ce92c32d3c7af0dee",
+  "python": "3.13.15",
+  "numpy": "2.1.3",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "pysus": "2.11.2 — ambiente isolado /content/pysus_runtime",
+  "bootstrap_seed": 20260920,
+  "bootstrap_replicas": 10000,
+  "analyses": {
+    "primary": "population-standardized C00-C97",
+    "oncology_denominator": "pre-specified sensitivity",
+    "diag_esp_completeness": "pre-specified sensitivity",
+    "employment_restriction": "post hoc exploratory",
+    "c44_c73_exclusion": "post hoc exploratory, population denominator unchanged",
+    "combined_c44_c73_oncology_denominator": "audit-only; changes diagnostic composition and denominator"
+  },
+  "sit_trab_domain": "Valid codes 01-12; 99=ignored; 00 treated as invalid/out of domain",
+  "privacy": "Pacote contém somente resultados agregados e não redistribui registros individuais do SINAN."
+}

@@ -1,0 +1,8 @@
+Python: 3.13.15
+NumPy: 2.1.3
+Pandas: 2.2.3
+SciPy: 1.16.3
+PySUS: 2.11.2 (isolated runtime)
+Source INSS ZIP SHA-256: fb1a1154aa20126db9358dd3f39a314381a9d5eea517e59ce92c32d3c7af0dee
+Bootstrap seed: 20260920
+Bootstrap planned replicates: 10000
