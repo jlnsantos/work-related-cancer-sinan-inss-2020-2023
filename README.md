@@ -1,6 +1,6 @@
 # Work-related cancer surveillance and accident-related social security disability benefits across Brazilian states, 2020–2023
 
-Code and aggregated outputs supporting the manuscript of the same title, submitted to the *American Journal of Industrial Medicine*. The repository is shared through an anonymized link during blinded peer review; authorship is withheld.
+Code and aggregated outputs supporting the manuscript of the same title. The repository is shared through an anonymized link during peer review.
 
 ## Contents
 
@@ -10,7 +10,9 @@ Code and aggregated outputs supporting the manuscript of the same title, submitt
 | `inputs/resultados_revisao_pareceres_2020_2024.zip` | Aggregated output of notebook 01 (no individual records). The analysis reads `painel_principal.csv` from it and verifies the archive checksum. |
 | `code/02_sinan_inss_state_comparison_2020_2023.ipynb` | Main pipeline of the manuscript. Downloads SINAN work-related cancer notifications (CANC) for 2020–2023 with PySUS, applies the eligibility flow, builds the state × year × sex panel with INSS accident-related awards (species 91 and 92), and runs every analysis reported in the manuscript, followed by a final consistency audit. |
 | `code/03_small_count_sensitivity.js` | Post hoc small-count analyses (global empirical Bayes smoothing; restriction to units with at least five SINAN notifications), computed from `outputs/08_por_uf.csv`. |
-| `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
+| `code/04_revision_sensitivity.py` | Post hoc sensitivity analyses and bootstrap CIs of table 3 (exclusion of the three states with most notifications, accident-related share of cancer benefits, sex and period, workforce denominators) and the additional robustness checks (lag, sex standardisation, adjustment for insurance coverage), computed from outputs 04, 08, 30 and 37. |
+| `code/05_workforce_denominators.py` | Builds `outputs/37_denominators_uf_year.csv` (employed people, social security contributors and employees by state and year) from the public IBGE and AEPS tables listed in the script. |
+| `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the additional sensitivity results (`36_revision_sensitivity.csv`), the workforce denominators (`37_denominators_uf_year.csv`), the additional robustness checks (`38_additional_robustness.csv`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this repository. |
 
 ## Data sources
@@ -21,13 +23,16 @@ All sources are public. Individual-level records are not redistributed here.
 - **INSS**, monthly benefit award files, 2020–2024, INSS open data portal (`dadosabertos.inss.gov.br`).
 - **IBGE**, population aged 18–64 by state, year and sex (SIDRA table 7358).
 - **Oncology Panel** (DATASUS TabNet), cancer case volume by state, year and sex, used as the alternative denominator.
+- **IBGE**, Continuous National Household Sample Survey, employed people aged 14 years or older by state and year (SIDRA table 4191), used as a post hoc denominator.
+- **AEPS** (Ministry of Social Security), statistical yearbooks 2022, 2023 and 2024, monthly mean of contributors (table 32.1) and employees (table 33.2) by state, used as post hoc denominators.
 
 ## Reproducing the results
 
-Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Notebook 03 needs only Node.js:
+Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Script 03 needs only Node.js, script 04 needs NumPy, pandas and SciPy, and script 05 needs pandas and the source files listed in its header:
 
 ```
 node code/03_small_count_sensitivity.js
+python code/04_revision_sensitivity.py outputs outputs/36_revision_sensitivity.csv   # also writes outputs/38_additional_robustness.csv
 ```
 
 Notes on the notebooks.

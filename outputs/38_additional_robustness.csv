@@ -1,0 +1,13 @@
+analysis,n_states,rho,p,fisher_low,fisher_high,boot_low,boot_high,loo_low,loo_high
+"Awards lagged by one year (SINAN 2020-2022, INSS 2021-2023)",27,0.0677,0.7371,-0.321,0.4369,-0.3072,0.4216,,
+"Notifications lagged by one year (INSS 2020-2022, SINAN 2021-2023)",27,0.2428,0.2223,-0.1568,0.5742,-0.1434,0.5684,,
+Rates standardised by sex,27,0.1225,0.5428,-0.2715,0.4813,-0.2257,0.4278,,
+"Primary, adjusted for coverage",27,-0.0769,,,,-0.4042,0.2632,,
+"Own denominators, adjusted for coverage",27,-0.0851,,,,-0.4444,0.2774,,
+"Cancer case volume, adjusted for coverage",27,-0.435,,,,-0.7211,-0.0288,,
+"Accident-related share, adjusted for coverage",27,-0.2822,,,,-0.647,0.1445,,
+"Cancer case volume, excluding ES, MG and PR",24,-0.3502,0.0934,-0.6676,0.0748,-0.6901,0.0682,-0.5582,-0.436
+"Accident-related share, excluding ES, MG and PR",24,-0.3773,0.0691,-0.6856,0.0457,-0.7229,0.0691,-0.6343,-0.4738
+Notification rate and all cancer awards per population,27,0.7226,0.0,0.4332,0.8769,0.4972,0.8403,,
+Notification rate and cancer cases per population,27,0.6454,0.0003,0.3164,0.8358,0.3531,0.8134,,
+Accident-related share and coverage,27,-0.4982,0.0082,-0.7492,-0.1221,-0.7535,-0.1479,,

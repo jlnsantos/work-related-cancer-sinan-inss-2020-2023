@@ -1,0 +1,19 @@
+analysis,n_states,rho,p,fisher_low,fisher_high,boot_low,boot_high
+Primary,27,0.1225,0.5428,-0.2715,0.4813,-0.2257,0.4278
+Cancer case volume,27,-0.4862,0.0101,-0.7417,-0.1076,-0.7629,-0.1354
+Excluding C44/C73,27,-0.0223,0.9122,-0.3989,0.3608,-0.402,0.3689
+Empirical Bayes,27,0.0415,0.8371,-0.3441,0.4151,-0.3132,0.3856
+At least five notifications,14,-0.2308,0.4273,-0.6825,0.3485,-0.694,0.3259
+"Excluding ES, MG and PR",24,0.1991,0.3509,-0.2261,0.5606,-0.2321,0.5677
+Accident-related share of cancer awards,27,-0.5095,0.0066,-0.7562,-0.136,-0.7645,-0.1402
+Women,27,0.2619,0.1869,-0.1378,0.5883,-0.1243,0.5968
+Men,27,0.1576,0.4323,-0.2389,0.5091,-0.1999,0.4734
+2020-2021,27,0.3084,0.1176,-0.0905,0.622,-0.0889,0.6376
+2022-2023,27,-0.1047,0.6032,-0.467,0.2877,-0.4935,0.3173
+"Employed people, both systems",27,-0.0557,0.7825,-0.427,0.3316,-0.3982,0.2875
+"Social security contributors, both systems",27,-0.2848,0.15,-0.605,0.1148,-0.6112,0.1132
+"Employees, both systems",27,-0.196,0.3273,-0.5388,0.2025,-0.5287,0.1916
+"SINAN by employed people, INSS by contributors",27,-0.3203,0.1034,-0.6304,0.0781,-0.6155,0.0592
+"SINAN by employed people, INSS by employees",27,-0.2456,0.217,-0.5762,0.1541,-0.553,0.1351
+SINAN population rate and contributors per employed person,27,0.6491,0.0002,0.3217,0.8379,0.3564,0.8339
+INSS population rate and contributors per employed person,27,0.2753,0.1645,-0.1243,0.5981,-0.0871,0.5426
