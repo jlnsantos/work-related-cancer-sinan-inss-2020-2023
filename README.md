@@ -12,6 +12,7 @@ Code and aggregated outputs supporting the manuscript of the same title. The rep
 | `code/03_small_count_sensitivity.js` | Post hoc small-count analyses (global empirical Bayes smoothing; restriction to units with at least five SINAN notifications), computed from `outputs/08_por_uf.csv`. |
 | `code/04_revision_sensitivity.py` | Post hoc sensitivity analyses and bootstrap CIs of table 3 (exclusion of the three states with most notifications, accident-related share of cancer benefits, sex and period, workforce denominators) and the additional robustness checks (lag, sex standardisation, adjustment for insurance coverage), computed from outputs 04, 08, 30 and 37. |
 | `code/05_workforce_denominators.py` | Builds `outputs/37_denominators_uf_year.csv` (employed people, social security contributors and employees by state and year) from the public IBGE and AEPS tables listed in the script. |
+| `code/06_leave_one_out_ranges.js` | Recalculates every state-level rank coefficient and its range when one state is left out at a time, computed from outputs 04, 08, 30 and 37. |
 | `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the additional sensitivity results (`36_revision_sensitivity.csv`), the workforce denominators (`37_denominators_uf_year.csv`), the additional robustness checks (`38_additional_robustness.csv`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this repository. |
 
@@ -28,11 +29,12 @@ All sources are public. Individual-level records are not redistributed here.
 
 ## Reproducing the results
 
-Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Script 03 needs only Node.js, script 04 needs NumPy, pandas and SciPy, and script 05 needs pandas and the source files listed in its header:
+Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Scripts 03 and 06 need only Node.js, script 04 needs NumPy, pandas and SciPy, and script 05 needs pandas and the source files listed in its header:
 
 ```
 node code/03_small_count_sensitivity.js
 python code/04_revision_sensitivity.py outputs outputs/36_revision_sensitivity.csv   # also writes outputs/38_additional_robustness.csv
+node code/06_leave_one_out_ranges.js outputs outputs/37_denominators_uf_year.csv
 ```
 
 Notes on the notebooks.

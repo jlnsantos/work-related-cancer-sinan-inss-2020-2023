@@ -101,7 +101,7 @@ def robustness(state, panel, work):
     ]
     out = pd.DataFrame(rows)
     out["loo_low"], out["loo_high"] = np.nan, np.nan
-    for name, pair in (("Cancer case volume, excluding", (s / cases, i / cases)), ("Accident-related share, excluding", (s / pop, i / awards))):
+    for name, pair in (("Cancer case volume, excluding", ((s / cases)[keep], (i / cases)[keep])), ("Accident-related share, excluding", ((s / pop)[keep], (i / awards)[keep]))):
         out.loc[out.analysis.str.startswith(name), ["loo_low", "loo_high"]] = loo_range(*pair)
     return out.round(4)
 
