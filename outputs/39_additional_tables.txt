@@ -1,0 +1,21 @@
+Spearman coefficients across states
+Notification rate and cancer cases                   n=27 0.65 | leave one out 0.61 to 0.72
+SINAN by employed people, INSS by employees          n=27 -0.25 | leave one out -0.35 to -0.19
+At least ten notifications                           n=12 -0.21 | leave one out -0.41 to -0.13
+At least ten million person-years                    n=15 -0.01 | leave one out -0.15 to 0.09
+C44 and C73 excluded from the numerators only        n=27 -0.38 | leave one out -0.46 to -0.32
+State-year-sex cells (216), population 0.21 cancer cases 0.13
+
+States grouped by number of notifications
+0 5 states, population % 7.8 notifications 0 benefits 79
+1-6 10 states, population % 17.7 notifications 30 benefits 137
+13-106 9 states, population % 56.9 notifications 454 benefits 525
+>300 3 states, population % 17.5 notifications 1269 benefits 127
+
+Expected notifications at the rate of the 24 states other than ES, MG and PR (0.106 per 100,000 person-years)
+PI person-years 8422573 benefits 19 expected 8.9
+PE person-years 24940257 benefits 49 expected 26.4
+AP person-years 2210353 benefits 3 expected 2.3
+RR person-years 1698574 benefits 2 expected 1.8
+SE person-years 6132870 benefits 6 expected 6.5
+total expected 45.9

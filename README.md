@@ -13,7 +13,10 @@ Code and aggregated outputs supporting the manuscript of the same title. The rep
 | `code/04_revision_sensitivity.py` | Post hoc sensitivity analyses and bootstrap CIs of table 3 (exclusion of the three states with most notifications, accident-related share of cancer benefits, sex and period, workforce denominators) and the additional robustness checks (lag, sex standardisation, adjustment for insurance coverage), computed from outputs 04, 08, 30 and 37. |
 | `code/05_workforce_denominators.py` | Builds `outputs/37_denominators_uf_year.csv` (employed people, social security contributors and employees by state and year) from the public IBGE and AEPS tables listed in the script. |
 | `code/06_leave_one_out_ranges.js` | Recalculates every state-level rank coefficient and its range when one state is left out at a time, computed from outputs 04, 08, 30 and 37. |
-| `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the additional sensitivity results (`36_revision_sensitivity.csv`), the workforce denominators (`37_denominators_uf_year.csv`), the additional robustness checks (`38_additional_robustness.csv`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
+| `code/07_additional_tables.js` | Additional state-level coefficients, states grouped by number of notifications, and notifications expected from the population of each state. |
+| `code/08_simulations.js` | Simulations of the coefficients expected from shared components and of the effect of small counts (10,000 simulations in each row, fixed seed), defined after the results were known. |
+| `code/09_public_file_check.js` | Check on the public SINAN files downloaded again on 30 December 2026 (states without notifications, cancer sites, figures without Espírito Santo). Prints only aggregated counts and uses `code/lib_dbc.js` to read the DATASUS format. |
+| `outputs/` | The 34 aggregated output tables of notebook 02 (`01_` to `34_`), the small-count results (`35_small_count_sensitivity.txt`), the additional sensitivity results (`36_revision_sensitivity.csv`), the workforce denominators (`37_denominators_uf_year.csv`), the additional robustness checks (`38_additional_robustness.csv`), the results of scripts 07 to 09 (`39_additional_tables.txt`, `40_simulations.txt`, `41_public_file_check.txt`), the methodological note of the final rerun, the runtime record, the reproducibility manifest and the SHA-256 checksum of each output (`SHA256SUMS.csv`). |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this repository. |
 
 ## Data sources
@@ -29,13 +32,18 @@ All sources are public. Individual-level records are not redistributed here.
 
 ## Reproducing the results
 
-Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Scripts 03 and 06 need only Node.js, script 04 needs NumPy, pandas and SciPy, and script 05 needs pandas and the source files listed in its header:
+Notebooks 01 and 02 were run in Google Colab (Python 3.13.15, NumPy 2.1.3, pandas 2.2.3, SciPy 1.16.3; PySUS 2.11.2 in an isolated runtime). Run notebook 02 from top to bottom and upload the archive in `inputs/` when the INSS section asks for it; the checksum recorded in `outputs/RUNTIME.txt` must match. Scripts 03 and 06 to 09 need only Node.js, script 04 needs NumPy, pandas and SciPy, and script 05 needs pandas and the source files listed in its header:
 
 ```
 node code/03_small_count_sensitivity.js
 python code/04_revision_sensitivity.py outputs outputs/36_revision_sensitivity.csv   # also writes outputs/38_additional_robustness.csv
 node code/06_leave_one_out_ranges.js outputs outputs/37_denominators_uf_year.csv
+node code/07_additional_tables.js outputs
+node code/08_simulations.js outputs
+node code/09_public_file_check.js outputs <folder with CANCBR20.dbc to CANCBR23.dbc>
 ```
+
+The article reports the coefficients descriptively. P values and bootstrap intervals produced at an earlier stage remain in the outputs and are not used in the article.
 
 Notes on the notebooks.
 

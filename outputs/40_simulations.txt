@@ -1,0 +1,4 @@
+INSS rates at random, accident-related share | observed -0.51 | median -0.46 | 2.5th -0.69 | 97.5th -0.18 | minimum -0.84
+INSS rates at random, cancer cases as denominator | observed -0.49 | median -0.33 | 2.5th -0.60 | 97.5th -0.03 | minimum -0.77
+Same order in both systems, order of SINAN | observed 0.12 | median 0.82 | 2.5th 0.65 | 97.5th 0.92 | minimum 0.52
+Same order in both systems, order of INSS | observed 0.12 | median 0.83 | 2.5th 0.67 | 97.5th 0.93 | minimum 0.45

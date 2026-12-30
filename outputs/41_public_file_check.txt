@@ -1,0 +1,24 @@
+CANCBR20.dbc unique records 458 SHA-256 4c9abd7ec3bfa965d486cd8608a264b58d87daab44c34eaca899c87c37aeebe2
+CANCBR21.dbc unique records 360 SHA-256 d6fff95f203a0a954566700291de6143e7109d6c3ea79177db750484302f25e8
+CANCBR22.dbc unique records 1403 SHA-256 c16f178a7ee6fdd38959badefb10c66c236cc4ae12ab60ea0c4204598d704e2a
+CANCBR23.dbc unique records 2510 SHA-256 f17a539ea3cdae69462939ab271c5b6172c0840c4acea15cc88ae376f9959fce
+unique records 4731 | aged 18-64 with valid sex and residence 2238 | with a specific C00-C97 diagnosis 1751
+
+Brazil 1751 
+cancer sites C44 965 (55.1%), C34 96 (5.5%), C50 93 (5.3%), C92 65 (3.7%), C80 64 (3.7%), C43 42 (2.4%), C18 35 (2.0%), C16 34 (1.9%), C61 32 (1.8%)
+agricultural occupations (groups 61 and 62) 973 (55.6%) | self-employed 853 (48.7%)
+
+Without Espirito Santo 1201 
+cancer sites C44 471 (39.2%), C34 96 (8.0%), C50 93 (7.7%), C92 65 (5.4%), C18 35 (2.9%), C16 34 (2.8%), C61 32 (2.7%), C67 31 (2.6%), C80 28 (2.3%)
+agricultural occupations (groups 61 and 62) 511 (42.5%) | self-employed 550 (45.8%)
+
+CAT among employment categories 01, 05, 08 and 10: yes 4 of 140 with a yes or no response 2.9%
+
+Records at any age and with any diagnosis in the states without notifications in the study
+AP residents 0 notified in the state 0
+PE residents 0 notified in the state 0
+PI residents 0 notified in the state 0
+RR residents 0 notified in the state 0
+SE residents 0 notified in the state 0
+
+Coefficient with the INSS population rate: all records aged 18-64 0.10 | all records of any age 0.07
